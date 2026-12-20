@@ -8,6 +8,8 @@ public class ConfigurationManager {
 
     private final String botToken;
     private final String botUsername;
+    private final String steamApiKey;
+    private final String dbUrl;
 
     private ConfigurationManager() {
         Dotenv dotenv = Dotenv.configure()
@@ -16,6 +18,8 @@ public class ConfigurationManager {
 
         this.botToken = dotenv.get("BOT_TOKEN");
         this.botUsername = dotenv.get("BOT_USERNAME");
+        this.steamApiKey = dotenv.get("KEY");
+        this.dbUrl = dotenv.get("DB_URL");
 
         if (this.botToken == null || this.botToken.isBlank()) {
             throw new IllegalStateException(
@@ -41,5 +45,13 @@ public class ConfigurationManager {
 
     public String getBotUsername() {
         return (botUsername != null && !botUsername.isBlank()) ? botUsername : "YoshiBot";
+    }
+
+    public String getSteamApiKey() {
+        return steamApiKey;
+    }
+
+    public String getDbUrl() {
+        return (dbUrl != null && !dbUrl.isBlank()) ? dbUrl : "jdbc:sqlite:steam_bot.db";
     }
 }

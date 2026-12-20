@@ -1,5 +1,6 @@
 package org.example.vo;
 
-import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 
-public record UserLibrary(ArrayList<Integer> appIds, ArrayList<OwnedGame> topPlayed) { }
+public record UserLibrary(Set<Integer> allOwnedAppIds, List<OwnedGame> topPlayed) { }
