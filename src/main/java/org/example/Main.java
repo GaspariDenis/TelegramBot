@@ -20,7 +20,7 @@ public class Main {
         scheduler.scheduleAtFixedRate(yoshiBot::checkAndNotifyAllUsers, 1, 6, TimeUnit.HOURS);
 
         // Debug line
-        //scheduler.scheduleAtFixedRate(yoshiBot::checkAndNotifyAllUsers, 5, 21600, TimeUnit.SECONDS);
+        // scheduler.scheduleAtFixedRate(yoshiBot::checkAndNotifyAllUsers, 5, 21600, TimeUnit.SECONDS);
 
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {

@@ -188,7 +188,7 @@ public class DealsService {
             try {
                 List<DealGame> candidates = new ArrayList<>();
 
-                if (steamId != null) {
+                if (steamId != null && steamId > 0) {
                     candidates.addAll(getWishlistDeals(steamId));
 
                     UserLibrary library = steamApi.getUserLibrary(steamId);
