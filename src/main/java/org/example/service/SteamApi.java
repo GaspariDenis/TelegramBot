@@ -14,9 +14,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 public class SteamApi {
@@ -220,6 +222,33 @@ public class SteamApi {
         }catch (Exception e) {
             log.error("Errore recupero offerte speciali dallo Store Steam: {}", e.getMessage());
             return Collections.emptyList();
+        }
+    }
+
+    public Long fetchGameId(String query) {
+        try {
+            if(query.matches("\\d+")) {
+                Long gameId = Long.parseLong(query);
+                String url = STORE_URL + "/appdetails?appids=" + query;
+                JsonObject check = JsonParser.parseString(getJson(url)).getAsJsonObject();
+                if(check != null && check.has("success") && check.get("success").getAsBoolean()) {
+                    return gameId;
+                }
+                else{
+                    return null;
+                }
+            }
+
+            String encoded = URLEncoder.encode(query, StandardCharsets.UTF_8);
+            String url = STORE_URL + "/search?term=" + encoded + "&l=italian&cc=IT";
+            JsonObject check = JsonParser.parseString(getJson(url)).getAsJsonObject();
+            if(check.isJsonArray() && !check.isEmpty()) {
+                return check.getAsJsonArray("items").get(0).getAsLong();
+            }
+            return null;
+        }catch (Exception e) {
+            log.error("Errore nella ricerca del gioco con query: {}. Errore: {}", query, e.getMessage());
+            return null;
         }
     }
 }
